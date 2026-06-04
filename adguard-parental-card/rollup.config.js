@@ -1,0 +1,17 @@
+import resolve from "@rollup/plugin-node-resolve";
+import typescript from "@rollup/plugin-typescript";
+import terser from "@rollup/plugin-terser";
+
+export default {
+  input: "src/adguard-parental-card.ts",
+  output: {
+    file: "dist/adguard-parental-card.js",
+    format: "es",
+    sourcemap: false,
+  },
+  plugins: [
+    resolve(),
+    typescript({ tsconfig: "./tsconfig.json" }),
+    terser(),
+  ],
+};
